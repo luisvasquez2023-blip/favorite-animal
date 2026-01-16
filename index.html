@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorite Animal: The Silly Chihuahua</title>
+    <style>
+        /* --- CSS Styling and Animations --- */
+
+        /* General Page Reset and Background */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #white; /* */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Keyframe Animation for Card Entrance */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* The Main Card Container */
+        .card {
+            background-color: #black;
+            border-radius: 20px;
+          
+            padding: 30px 25px;
+            max-width: 400px;
+            text-align: center;
+            /* Applying the entrance animation */
+            animation: fadeSlideUp 0.8s ease-out forwards;
+        }
+
+        /* Heading Title */
+        h1 {
+            color: #222;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        /* Image Styling */
+        .animal-img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+           
+            /* Smooth transition for hover effect */
+            transition: transform 0.3s ease;
+        }
+
+        /* Animation: Hover effect on image */
+        .animal-img:hover {
+            transform: scale(1.05); /* Zoom in slightly */
+            cursor: pointer;
+        }
+
+        /* Paragraph Text */
+        p {
+            color: #444;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin: 25px 0;
+            padding: 0 10px;
+        }
+
+        /* Button Styling */
+        
+            transition: background-color 0.2s ease;
+        }
+
+        /* Animation: Button Hover Effect */
+        .action-btn:hover {
+            background-color: #black; /* */
+        }
+
+        /* Area for the hidden surprise text */
+        #surprise-result {
+            font-weight: bold;
+            color: #red;
+            min-height: 1.5em; /* Ensures space is reserved so layout doesn't jump */
+            margin-top: 20px;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>My Favorite Animal:<br>The funny looking Chihuahua</h1>
+        
+        <img src="mycu9.JPG" alt="A funny chihuahua" class="animal-img">
+
+        <p>its my favorite becuase it is funny looking</p>
+        
+        <button class="action-btn" id="surpriseBtn">Click for a Surprise</button>
+        
+        <p id="surprise-result"></p>
+    </div>
+
+
+    <script>
+        // 1. Select elements from the DOM
+        const button = document.getElementById('surpriseBtn');
+        const resultText = document.getElementById('surprise-result');
+
+        // 2. Define the surprise content
+        const surpriseMessage = " Surprise! Chihuahuas are the smallest dog breed in the world, but they have the biggest attitudes! blep! ";
+
+        // 3. Add an event listener to listen for the 'click' event
+        button.addEventListener('click', function() {
+            // Change the text content of the result paragraph
+            resultText.textContent = surpriseMessage;
+            
+            // Change the button text to indicate it's done
+            button.textContent = "Surprise Revealed!";
+            // Disable the button so they can't click again
+            button.disabled = true;
+            button.style.backgroundColor = "#888";
+            button.style.cursor = "default";
+        });
+    </script>
+
+</body>
+</html>
